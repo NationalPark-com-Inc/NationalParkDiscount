@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 72" role="img" aria-label="NationalParkDiscount.com">
+  <g transform="translate(4 4)">
+    <path d="M4 32 L20 8 H56 a4 4 0 0 1 4 4 V52 a4 4 0 0 1 -4 4 H20 Z" fill="#4A3424"/>
+    <circle cx="17" cy="32" r="3.2" fill="#F3E7CF"/>
+    <path d="M31.5 45 C31 39 30 33 28.4 28.6 C26 24.4 26.4 19 30 16.6 C30.8 12.4 36.4 11.4 38.6 15 C42.6 14.4 45.4 18.4 43.2 22 C45.8 25 43.2 29.4 39.4 28 C37.6 33 36.4 39 36 45 Z" fill="#F3E7CF"/>
+    <circle cx="47.5" cy="14.5" r="2.6" fill="#F3E7CF" opacity=".7"/><circle cx="52" cy="11" r="1.7" fill="#F3E7CF" opacity=".5"/>
+    <path d="M21 50 L30 40 L34 44 L38 41 L44 35 L57 50 Z" fill="#E2A02A"/>
+  </g>
+  <text x="80" y="36" font-family="Archivo, 'Arial Narrow', sans-serif" font-weight="800" font-stretch="80%" font-size="27" letter-spacing="1" fill="#4A3424">NATIONAL PARK</text>
+  <text x="80" y="62" font-family="Archivo, 'Arial Narrow', sans-serif" font-weight="800" font-stretch="80%" font-size="27" letter-spacing="1" fill="#E2A02A">DISCOUNT<tspan fill="#56655C" font-size="16" font-weight="600" letter-spacing="0">.com</tspan></text>
+</svg>
