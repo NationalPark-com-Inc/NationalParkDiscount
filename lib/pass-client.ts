@@ -5,7 +5,7 @@
 // becomes a cache of the server record.
 
 export type StoredPass = { name: string; plan: string; until: string; email?: string };
-export type Redemption = { rid: string; at: number };
+export type Redemption = { rid: string; at: number; confirmedAt?: number };
 
 const PASS_KEY = "npd-pass";
 const REDEEM_KEY = "npd-redeemed";
@@ -62,3 +62,24 @@ export function passUntil(days: number): string {
 
 export const formatDate = (iso: string) =>
   new Date(iso).toLocaleDateString([], { month: "short", day: "numeric", year: "numeric" });
+
+// Staff confirmation: the counter taps "Mark as used" on the traveler's phone.
+// TODO(supabase): record this on the server so it counts in the business dashboard.
+export function confirmRedemption(dealId: string): Redemption | null {
+  const all = read<Record<string, Redemption & { confirmedAt?: number }>>(REDEEM_KEY, {});
+  if (!all[dealId]) return null;
+  all[dealId].confirmedAt = Date.now();
+  write(REDEEM_KEY, all);
+  return all[dealId];
+}
+
+const SAVED_KEY = "npd-saved";
+
+export const getSaved = (): string[] => read<string[]>(SAVED_KEY, []);
+
+export function toggleSaved(dealId: string): boolean {
+  const saved = getSaved();
+  const next = saved.includes(dealId) ? saved.filter((id) => id !== dealId) : [...saved, dealId];
+  write(SAVED_KEY, next);
+  return next.includes(dealId);
+}

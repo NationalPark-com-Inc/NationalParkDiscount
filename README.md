@@ -18,7 +18,7 @@ With no keys set, the site runs in **demo mode**: deals come from sample data in
 
 | Area | Where | Notes |
 | --- | --- | --- |
-| Pages | `app/` | Home, `/towns/[slug]`, `/deals/[id]`, `/pass`, `/business` |
+| Pages | `app/` | Home, `/deals` (search), `/towns/[slug]`, `/deals/[id]`, `/saved`, `/pass`, `/business`, `/business/dashboard` (demo) |
 | Sample data | `lib/data.ts` | Towns, categories, deals, pass prices |
 | Pass and coupons on the phone | `lib/pass-client.ts` | Saved in local storage so coupons open without signal |
 | Payments | `app/api/checkout/route.ts`, `lib/stripe.ts` | Stripe Checkout when `STRIPE_SECRET_KEY` and price IDs are set |
@@ -36,7 +36,8 @@ With no keys set, the site runs in **demo mode**: deals come from sample data in
 
 - Reading live deals from Supabase instead of `lib/data.ts`
 - An admin page to review submissions and publish deals
-- Staff "mark redeemed" step and the business dashboard (views, redemptions)
+- Saving redemptions, saves and views to the database (the staff "Mark as used" button and the business dashboard work on this phone and sample numbers for now)
+- Business sign-in for the dashboard
 - Restoring a pass on a second phone by email
 - Featured-spot payments for businesses
 

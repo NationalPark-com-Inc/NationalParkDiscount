@@ -9,7 +9,7 @@ export default function Header() {
         <div className="wrap">
           <Link className="brand" href="/" aria-label="NationalParkDiscount.com home">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/logo-dark.svg" alt="NationalParkDiscount.com" width={220} height={44} style={{ display: "block", height: 44, width: "auto" }} />
+            <img src="/logo-192.png" alt="NationalParkDiscount.com" width={80} height={80} style={{ display: "block", height: 80, width: 80 }} />
           </Link>
           <nav className="top" aria-label="Main">
             {LIVE_TOWNS.map((t) => (
@@ -17,6 +17,8 @@ export default function Header() {
                 {t.name}
               </Link>
             ))}
+            <Link href="/deals">All deals</Link>
+            <Link href="/saved" aria-label="Saved deals">♥ Saved</Link>
             <Link className="cta" href="/business">
               List your business
             </Link>

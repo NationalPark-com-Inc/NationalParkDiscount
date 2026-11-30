@@ -19,6 +19,13 @@ export default function Home() {
             Local businesses in the towns at the park&apos;s gates post their own discounts here. Browse every deal for
             free. Get a pass when you&apos;re ready to use them, and show your phone at the counter.
           </p>
+          <form action="/deals" className="search-bar" role="search" style={{ marginBottom: 16, gridTemplateColumns: "minmax(0,1fr) auto", alignItems: "end" }}>
+            <label htmlFor="home-q">
+              Search deals
+              <input id="home-q" name="q" type="search" placeholder="Rafting, breakfast, cabins…" />
+            </label>
+            <button className="btn" type="submit">Search</button>
+          </form>
           <div className="actions">
             <Link className="btn sulfur" href="/pass">Get a traveler pass</Link>
             <Link className="btn" href={`/towns/${LIVE_TOWNS[0].id}`}>Browse deals by town</Link>

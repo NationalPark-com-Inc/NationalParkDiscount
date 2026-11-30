@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { COUPON_MS, formatDate, getRedemption, hasEverRedeemed, redeem, type Redemption } from "@/lib/pass-client";
+import { COUPON_MS, confirmRedemption, formatDate, getRedemption, hasEverRedeemed, redeem, type Redemption } from "@/lib/pass-client";
 import { usePass } from "./usePass";
 
 type Props = { dealId: string; title: string; business: string; terms: string };
@@ -56,7 +56,21 @@ export default function RedeemPanel({ dealId, business }: Props) {
           </div>
           <div className="exp">Coupon expires in {h} h {m} min · moving colors mean this is live</div>
         </div>
-        <small>Show this screen at {business}. Staff can note the redemption ID.</small>
+        <small>Show this screen at {business}.</small>
+        <div className="staff">
+          {r.confirmedAt ? (
+            <span className="confirmed">
+              ✓ Used at {new Date(r.confirmedAt).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}. Thank you!
+            </span>
+          ) : (
+            <>
+              <small>For staff: tap once when you apply the discount.</small>
+              <button className="btn ghost" type="button" onClick={() => setR(confirmRedemption(dealId))}>
+                Mark as used
+              </button>
+            </>
+          )}
+        </div>
       </aside>
     );
   }

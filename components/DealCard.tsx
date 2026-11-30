@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { townById, type Deal } from "@/lib/data";
+import SaveButton from "./SaveButton";
 
 export default function DealCard({ deal, showTown }: { deal: Deal; showTown?: boolean }) {
   const town = townById(deal.town);
@@ -10,7 +11,10 @@ export default function DealCard({ deal, showTown }: { deal: Deal; showTown?: bo
           {deal.featured && <span className="feat-flag">Featured</span>} {deal.category}
           {showTown && town ? ` · ${town.name}` : ""}
         </span>
-        <span className="badge">{deal.badge}</span>
+        <span className="top-right">
+          <span className="badge">{deal.badge}</span>
+          {deal.id !== "preview" && <SaveButton dealId={deal.id} />}
+        </span>
       </div>
       <div className="body">
         <h3>{deal.title}</h3>
