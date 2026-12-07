@@ -47,8 +47,11 @@ export default function ForBusinesses() {
 
         <h2>Get started</h2>
         <p>
-          Online business signup opens in early 2027. To list your business now, email{" "}
-          <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> and we&rsquo;ll set up your first deal with you.
+          <a className="btn btn-primary" href="/for-businesses/apply/">Apply to list your deals</a>
+        </p>
+        <p>
+          Already applied? <a href="/sign-in/?next=/business/">Sign in</a>. Questions? Email{" "}
+          <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
         </p>
       </div>
     </div>

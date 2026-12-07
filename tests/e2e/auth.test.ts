@@ -21,3 +21,17 @@ describe("signed-out access", () => {
     expect((await site.get("/robots.txt")).html).toContain("Disallow: /sign-in/");
   });
 });
+
+describe("business application page", () => {
+  it("renders the application form with a one-time key", async () => {
+    const { status, html } = await site.get("/for-businesses/apply/");
+    expect(status).toBe(200);
+    for (const f of ['name="businessName"', 'name="email"', 'name="town"', 'name="categories"', 'name="agree"', 'name="cuaNumber"', 'name="key"']) {
+      expect(html).toContain(f);
+    }
+    expect(html).toContain("Cody, WY");
+  });
+  it("links to it from the business page", async () => {
+    expect((await site.get("/for-businesses/")).html).toContain('href="/for-businesses/apply/"');
+  });
+});
