@@ -1,6 +1,6 @@
 # NationalParkDiscounts.com — MVP design
 
-Date: December 7, 2026 · Status: approved by Eric (Dec 7, 2026); phase 1 built
+Date: December 7, 2026 · Status: approved by Eric (Dec 7, 2026); phases 1 and 2 built
 Source of truth for requirements: *NationalParkDiscounts MVP Master Project Brief* (v1.0, Dec 7, 2026). This document records how we will build it and the calls made along the way. Where it says **[Eric]**, it records a decision Eric made; **[call]** marks a builder decision Eric can overrule; **[owner decision]** is a business decision still open.
 
 ## 1. Intent
@@ -91,7 +91,7 @@ Access: row-level security on every table. Merchants see only their own rows; cu
 
 **Scheduling.** When a deal requires it, the deal page says so before purchase and the voucher shows the business's contact details. Booking doesn't redeem.
 
-**Merchant onboarding.** Business signs up → profile and location → Stripe Connect hosted onboarding (Express accounts) for identity and bank details, so we never store them → admin approves → can sell. Staff are invited by the owner by email.
+**Merchant onboarding.** Business signs up → profile and location → Stripe Connect hosted onboarding (Accounts v2 recipient accounts with the Express dashboard, per Stripe's current marketplace guidance) for identity and bank details, so we never store them → admin approves → can sell. Staff are invited by the owner by email.
 
 **Deals.** Merchants or staff create drafts; admins approve every new deal and every material edit. Admin can pause a deal without affecting vouchers already sold.
 
