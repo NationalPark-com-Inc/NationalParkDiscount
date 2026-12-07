@@ -1,0 +1,56 @@
+{
+  "home-teton-trail": {
+    "src": "/photos/home-teton-trail",
+    "width": 3840,
+    "height": 2560,
+    "alt": "A trail through green meadows toward the Teton Range under a blue sky",
+    "credit": "NPS / Grand Teton National Park",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Teton_Range_(29499422780).jpg"
+  },
+  "grand-teton": {
+    "src": "/photos/grand-teton",
+    "width": 3840,
+    "height": 2560,
+    "alt": "Snow-streaked peaks of the Teton Range above meadows and forest",
+    "credit": "NPS / Grand Teton National Park",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Teton_Range_(29709346131).jpg"
+  },
+  "yellowstone": {
+    "src": "/photos/yellowstone",
+    "width": 3840,
+    "height": 2560,
+    "alt": "Aerial view of the blue and orange Grand Prismatic Spring with its boardwalk",
+    "credit": "NPS / Yellowstone National Park",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Grand_Prismatic_Spring_and_boardwalk.jpg"
+  },
+  "yellowstone-bison": {
+    "src": "/photos/yellowstone-bison",
+    "width": 3840,
+    "height": 2560,
+    "alt": "Bison grazing in the Lamar Valley in Yellowstone",
+    "credit": "NPS / Neal Herbert",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Bison,_Lamar_Valley_(92ddfbd2-3b56-4fa5-a714-3057ba96ec2f).jpg"
+  },
+  "grand-canyon": {
+    "src": "/photos/grand-canyon",
+    "width": 3840,
+    "height": 2880,
+    "alt": "Layered red and gold walls of the Grand Canyon seen from Mather Point",
+    "credit": "Vulturesong",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Grand_Canyon_National_Park_-_HCP_-_September_30,_2022_-_01_-_Mather_Point.jpg"
+  },
+  "ranger-program": {
+    "src": "/photos/ranger-program",
+    "width": 3840,
+    "height": 2600,
+    "alt": "A park ranger leading a program for visitors outside a junior ranger station in Yellowstone",
+    "credit": "NPS / Jim Peaco",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Ranger_Gilaine_leading_program_at_Madison_Junior_Ranger_Station_(08eb5f31-a5a1-4b6f-8b45-48e4c33ddf14).jpg"
+  }
+}
