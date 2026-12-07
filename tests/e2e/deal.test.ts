@@ -24,6 +24,14 @@ describe("deal page", () => {
     expect(notice).toBeGreaterThan(-1);
     expect(notice).toBeLessThan(buy);
   });
+  it("puts the purchase panel right after the photo, before the details (phone order)", async () => {
+    const { html } = await site.get("/deals/guided-horseback-riding-cody/");
+    const gallery = html.indexOf('class="deal-gallery"');
+    const panel = html.indexOf('class="purchase"');
+    const about = html.indexOf('id="about"');
+    expect(gallery).toBeLessThan(panel);
+    expect(panel).toBeLessThan(about);
+  });
   it("never lets anyone buy a sample", async () => {
     const { html } = await site.get("/deals/guided-horseback-riding-cody/");
     expect(html).toContain("Sample offer — not for sale");

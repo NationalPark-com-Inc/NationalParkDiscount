@@ -57,7 +57,7 @@ export default async function DealPage({ params }: { params: Params }) {
       <DealStatusNotice availability={deal.availability} saleStartsAt={deal.saleStartsAt} />
 
       <div className="deal-layout">
-        <div>
+        <div className="deal-main-top">
           <header className="deal-title">
             <p className="deal-merchant">
               {deal.merchant.name}
@@ -75,7 +75,19 @@ export default async function DealPage({ params }: { params: Params }) {
               The business, prices and address are invented to show how NationalParkDiscounts.com works.
             </p>
           )}
+        </div>
 
+        <aside className="deal-aside">
+          <PurchasePanel
+            options={deal.options}
+            maxPerOrder={deal.maxPerOrder}
+            availability={deal.availability}
+            isSample={deal.isSample}
+            scheduling={deal.schedulingRequired ? (deal.schedulingInstructions ?? "Contact the business to book a time.") : null}
+          />
+        </aside>
+
+        <div className="deal-main-rest">
           <div className="deal-sections">
             <section aria-labelledby="about">
               <h2 id="about">About this deal</h2>
@@ -132,16 +144,6 @@ export default async function DealPage({ params }: { params: Params }) {
             </section>
           </div>
         </div>
-
-        <aside>
-          <PurchasePanel
-            options={deal.options}
-            maxPerOrder={deal.maxPerOrder}
-            availability={deal.availability}
-            isSample={deal.isSample}
-            scheduling={deal.schedulingRequired ? (deal.schedulingInstructions ?? "Contact the business to book a time.") : null}
-          />
-        </aside>
       </div>
 
       {related.length > 0 && (
