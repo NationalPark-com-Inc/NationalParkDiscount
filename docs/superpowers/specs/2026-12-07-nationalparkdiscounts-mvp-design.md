@@ -130,15 +130,16 @@ Secrets server-side only; webhook signatures verified; every money, voucher and 
 - Hosting on Vercel; DNS stays with the current registrar.
 - Analytics: a first-party events table for deal views, checkout starts and purchases; no third-party trackers at MVP.
 
-## 11. Open business decisions **[owner decision]**
+## 11. Business decisions
 
-Needed before February outreach (businesses will ask):
-1. Commission rate (proposed 15% of the deal price, configurable per merchant/deal).
-2. Who pays Stripe processing fees: platform out of commission, or deducted from merchant earnings.
-3. Payout timing: weekly for redeemed vouchers (proposed).
-4. Merchant agreement terms, including what happens when a business can't offer reasonable availability.
+Decided by Eric on December 7, 2026 **[Eric]**:
+1. MVP launches with clearly labeled sample deals until real businesses sign.
+2. Commission: **15%** of the deal price (default; per-merchant/per-deal overrides stay possible).
+3. **The business pays card-processing fees**, deducted from its earnings.
+4. **Weekly payouts** for redeemed vouchers.
+5. Merchant agreement: drafted from research of comparable deal sites, for attorney review.
 
-Needed before live payments:
+Still open, needed before live payments:
 5. Merchant of record: proposed that the platform is, which this payment design assumes; confirm with Stripe and a lawyer, including how long funds may be held before redemption.
 6. Customer refund policy and the unused-voucher rule (promotional value vs paid value; state gift-certificate laws vary).
 7. Sales tax treatment of vouchers.
