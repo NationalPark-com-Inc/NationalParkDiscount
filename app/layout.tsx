@@ -1,39 +1,35 @@
-import type { Metadata } from "next";
-import { Archivo, Public_Sans, IBM_Plex_Mono } from "next/font/google";
-import Header from "@/components/Header";
+import type { Metadata, Viewport } from "next";
+import "@fontsource-variable/newsreader/opsz.css";
+import "@fontsource-variable/newsreader/opsz-italic.css";
+import "@fontsource-variable/schibsted-grotesk/index.css";
 import "./globals.css";
+import SiteFooter from "@/components/site/SiteFooter";
+import SampleBanner from "@/components/site/SampleBanner";
+import { getSql } from "@/lib/db";
+import { hasLiveSampleDeals } from "@/lib/catalog/queries";
+import { SITE_URL } from "@/lib/seo";
 
-const archivo = Archivo({ subsets: ["latin"], variable: "--font-archivo", axes: ["wdth"] });
-const publicSans = Public_Sans({ subsets: ["latin"], variable: "--font-public-sans" });
-const plexMono = IBM_Plex_Mono({ subsets: ["latin"], weight: "500", variable: "--font-plex-mono" });
+// Every page reads live deals and inventory from the database.
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: { default: "NationalParkDiscount.com · Yellowstone gateway deals", template: "%s · NationalParkDiscount.com" },
-  description:
-    "Discounts on lodging, dining, gear and tours in the towns at Yellowstone's gates. One pass, show your phone at the counter.",
+  metadataBase: new URL(SITE_URL),
+  title: { default: "NationalParkDiscounts.com: deals near Yellowstone and Grand Teton", template: "%s · NationalParkDiscounts.com" },
+  description: "Prepaid deals on tours, trail rides, rafting, dining and rentals from local businesses in the towns around Yellowstone and Grand Teton.",
+  openGraph: { siteName: "NationalParkDiscounts.com", type: "website" },
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export const viewport: Viewport = { themeColor: "#ffffff" };
+
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const samples = await hasLiveSampleDeals(getSql());
   return (
-    <html lang="en" className={`${archivo.variable} ${publicSans.variable} ${plexMono.variable}`}>
+    <html lang="en">
       <body>
-        {process.env.NEXT_PUBLIC_SHOW_SAMPLE_BANNER !== "false" && (
-          <div className="proto">
-            <div className="wrap">
-              <strong>Preview.</strong> Businesses and offers marked Sample are placeholders, not real deals.
-            </div>
-          </div>
-        )}
-        <Header />
-        <main className="wrap">{children}</main>
-        <footer>
-          <div className="wrap">
-            <span>NationalParkDiscount.com · Yellowstone gateway communities</span>
-            <span className="disclaimer">
-              Not affiliated with or endorsed by the National Park Service. Distances are approximate.
-            </span>
-          </div>
-        </footer>
+        <a className="skip" href="#main">Skip to content</a>
+        {samples && <SampleBanner />}
+        <div style={{ position: "relative" }}>{children}</div>
+        <SiteFooter />
       </body>
     </html>
   );

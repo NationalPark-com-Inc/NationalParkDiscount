@@ -1,44 +1,63 @@
-# NationalParkDiscount.com
+# NationalParkDiscounts.com
 
-Discounts from local businesses in the towns at Yellowstone's gates. Travelers browse every deal for free and buy a 3-day ($15) or 7-day ($25) pass to redeem. Businesses list for free and can pay for featured spots.
+A prepaid deals marketplace for America's national parks and their gateway towns. Travelers buy a deal on the site, get a voucher, and redeem it at the business. The site earns a commission on each sale. It is the commerce member of a three-site family with NationalParkBlogs.com and NationalParkSummerCamp.com, and uses the same design.
 
-Launch towns: West Yellowstone, Gardiner and Jackson Hole. Red Lodge, Cody, Cooke City and Island Park show as "coming soon" and already accept business sign-ups.
+Launch area: Yellowstone and Grand Teton, with West Yellowstone, Gardiner, Cody, Jackson and Red Lodge.
+
+- Design: `docs/superpowers/specs/2026-12-07-nationalparkdiscounts-mvp-design.md`
+- Current plan: `docs/superpowers/plans/2026-12-07-phase-1-storefront.md`
+
+## Status
+
+| Phase | What | State |
+|---|---|---|
+| 1 | Storefront: parks, towns, categories, deal pages, sample deals | in progress |
+| 2 | Business signup, Stripe Connect onboarding, admin approvals | next |
+| 3 | Checkout (test mode), vouchers, emails, phone redemption | |
+| 4 | Refunds, disputes, weekly payouts, reconciliation | |
+| 5 | Pilot with real businesses; live payments after owner approval | |
 
 ## Run it locally
 
+Needs Node 22 and Postgres 16.
+
 ```bash
 npm install
-cp .env.example .env.local   # optional; leave values blank for demo mode
-npm run dev                  # http://localhost:3000
+cp .env.example .env.local          # set DATABASE_URL
+psql "$DATABASE_URL" -f tests/db/auth-stub.sql   # only for a plain Postgres; Supabase already has auth
+psql "$DATABASE_URL" -f supabase/migrations/20261207000100_marketplace.sql
+psql "$DATABASE_URL" -f supabase/seed.sql
+npm run dev                          # http://localhost:3000
 ```
 
-With no keys set, the site runs in **demo mode**: deals come from sample data in `lib/data.ts` (every sample business is labeled "Sample"), passes are free demo passes saved in the browser, and business sign-ups are not stored.
+On Supabase, run the migration and seed in the SQL editor (or `supabase db push`), and set `DATABASE_URL` to the pooled connection string.
 
-## How it fits together
+## Tests
 
-| Area | Where | Notes |
-| --- | --- | --- |
-| Pages | `app/` | Home, `/deals` (search), `/towns/[slug]`, `/deals/[id]`, `/saved`, `/pass`, `/business`, `/business/dashboard` (demo) |
-| Sample data | `lib/data.ts` | Towns, categories, deals, pass prices |
-| Pass and coupons on the phone | `lib/pass-client.ts` | Saved in local storage so coupons open without signal |
-| Payments | `app/api/checkout/route.ts`, `lib/stripe.ts` | Stripe Checkout when `STRIPE_SECRET_KEY` and price IDs are set |
-| Business sign-up | `app/api/business/route.ts` | Saves to Supabase and sends a confirmation email when keys are set |
-| Database | `supabase/migrations/0001_init.sql` | Towns, businesses, deals, submissions, passes, redemptions |
+```bash
+npm test
+```
 
-## Going live checklist
+Database and page tests start a throwaway Postgres with `initdb` (the Postgres 16 binaries must be on the machine), load the migration and seed, and remove it afterwards.
 
-1. Create a Supabase project, run the migration, and set the three Supabase variables.
-2. Create two one-time Stripe prices ($15 and $25) and set `STRIPE_SECRET_KEY`, `STRIPE_PRICE_3_DAY`, `STRIPE_PRICE_7_DAY`. Turn on Stripe Tax.
-3. Deploy (Vercel works with no extra config) and point nationalparkdiscount.com at it from GoDaddy's DNS settings.
-4. Replace the sample deals with real ones and set `NEXT_PUBLIC_SHOW_SAMPLE_BANNER=false`.
+## Where things live
 
-## Not built yet
+| Path | What it is |
+|---|---|
+| `app/` | Pages (Next.js App Router) |
+| `components/` | Site chrome, deal cards, purchase panel |
+| `lib/catalog/` | Read queries for parks, towns, categories and deals |
+| `lib/money.ts` | Money is integer cents; formatting and savings |
+| `supabase/migrations/` | The full marketplace schema with row-level security |
+| `data/` | Parks (shared with the camp site), photo credits, sample catalog |
+| `scripts/build-seed.ts` | Writes `supabase/seed.sql` from `data/` |
 
-- Reading live deals from Supabase instead of `lib/data.ts`
-- An admin page to review submissions and publish deals
-- Saving redemptions, saves and views to the database (the staff "Mark as used" button and the business dashboard work on this phone and sample numbers for now)
-- Business sign-in for the dashboard
-- Restoring a pass on a second phone by email
-- Featured-spot payments for businesses
+## Sample deals
 
-The site is not affiliated with the National Park Service; keep that line in the footer and avoid NPS branding.
+Every sample business and deal is invented and flagged `is_sample`. They show a "Sample offer" tag, can't be bought, and a banner shows across the site while any are live. Never present them as real offers.
+
+## Rules worth keeping
+
+- No invented prices, savings, reviews, ratings, sales counts or urgency.
+- Savings percentages round down.
+- Not affiliated with the National Park Service; keep that line in the footer.
