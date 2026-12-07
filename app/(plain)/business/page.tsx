@@ -3,7 +3,16 @@ import { DEAL_STATUS, MERCHANT_STATUS, PAYOUT_STATUS } from "@/lib/business/labe
 import { getSql } from "@/lib/db";
 import { listMerchantDeals } from "@/lib/deals/drafts";
 
-export default async function BusinessHome() {
+const PAYOUT_MESSAGES: Record<string, string> = {
+  returned: "Thanks. Stripe may take a few minutes to confirm your details; this page updates when they do.",
+  unavailable: "Payout setup isn't switched on for this site yet.",
+  "owner-only": "Only the business owner can set up payouts.",
+  error: "We couldn't reach Stripe. Try again in a minute.",
+  "no-business": "There's no business linked to your sign-in yet.",
+};
+
+export default async function BusinessHome({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
+  const { payouts } = await searchParams;
   const { actor, merchant } = await businessContext("/business/");
   if (!merchant) {
     return (
@@ -21,6 +30,7 @@ export default async function BusinessHome() {
       <p className="eyebrow">Your business</p>
       <h1>{merchant.name}</h1>
       <p className="meta">{MERCHANT_STATUS[merchant.status]}{actor.isAdmin ? " · You are an admin" : ""}</p>
+      {payouts && PAYOUT_MESSAGES[payouts] && <p className="notice" role="status">{PAYOUT_MESSAGES[payouts]}</p>}
 
       <div className="split section">
         <section className="notice" aria-labelledby="payouts">

@@ -35,3 +35,15 @@ describe("business application page", () => {
     expect((await site.get("/for-businesses/")).html).toContain('href="/for-businesses/apply/"');
   });
 });
+
+describe("Stripe endpoints", () => {
+  it("refuses Stripe events when the webhook isn't configured", async () => {
+    const res = await fetch(site.base + "/api/stripe/connect-events", { method: "POST", body: "{}" });
+    expect(res.status).toBe(503);
+  });
+  it("won't start payouts setup for a signed-out visitor", async () => {
+    const res = await fetch(site.base + "/business/payouts/start/", { method: "POST", redirect: "manual" });
+    expect([303, 307]).toContain(res.status);
+    expect(res.headers.get("location")).toContain("/sign-in/");
+  });
+});
