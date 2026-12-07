@@ -1,6 +1,6 @@
 # NationalParkDiscounts.com — MVP design
 
-Date: December 7, 2026 · Status: draft for Eric's approval
+Date: December 7, 2026 · Status: approved by Eric (Dec 7, 2026); phase 1 built
 Source of truth for requirements: *NationalParkDiscounts MVP Master Project Brief* (v1.0, Dec 7, 2026). This document records how we will build it and the calls made along the way. Where it says **[Eric]**, it records a decision Eric made; **[call]** marks a builder decision Eric can overrule; **[owner decision]** is a business decision still open.
 
 ## 1. Intent
@@ -39,7 +39,7 @@ Reference: `NationalPark_summerCamp` repo, which was matched to NationalParkBlog
 - **Tokens copied verbatim** from camp `global.css`: white page, `--stone #f4f2ee` panels, `--ink #1b1f24`, `--graphite #5b6470`, `--hairline #e3e1dc`, `--glacier #2b5f8e` (links, primary actions), `--gold #b9862a` (small highlights only); Newsreader for headlines and reading text, Schibsted Grotesk for facts, prices, filters, buttons; the 1.25 type scale; pill buttons (`.btn-primary` ink → glacier on hover).
 - **Masthead and footer:** same structure as the camp `Base.astro`, including the overlay variant over a full-bleed photo. Nav: *Deals · Parks · For businesses · My vouchers*. Footer adds sister-site links (Trip guides → NationalParkBlogs.com, Summer camps → NationalParkSummerCamp.com) and the NPS non-affiliation line.
 - **Photography:** photo-first like the camp site; every photo carries a credit. Sample deals use public-domain NPS photos from the camp repo, never business photos we don't have rights to. Real deals require merchant-supplied photos with a rights confirmation at upload.
-- **New components in the camp idiom:** deal card (photo, serif title, `Merchant · Town` meta line, sans price block: deal price, struck-through regular price, "Save 24%"), purchase panel, option selector, voucher view, status badges.
+- **New components in the camp idiom:** deal card (photo, serif title, `Merchant · Town` meta line, sans price block: deal price, struck-through regular price, "Save 23%", percent rounded down so it never overstates), purchase panel, option selector, voucher view, status badges.
 - **Sample-data labeling:** while any sample deal exists, a banner on every page and a "Sample offer" tag on each sample card and deal page. Sample deals cannot be purchased in production.
 
 ## 5. Information architecture and URLs
@@ -135,15 +135,15 @@ Secrets server-side only; webhook signatures verified; every money, voucher and 
 Decided by Eric on December 7, 2026 **[Eric]**:
 1. MVP launches with clearly labeled sample deals until real businesses sign.
 2. Commission: **15%** of the deal price (default; per-merchant/per-deal overrides stay possible).
-3. **The business pays card-processing fees**, deducted from its earnings.
+3. **The business pays card-processing fees**, deducted from its earnings (currently 2.9% + 30¢ per order, split across the vouchers in it). Stripe does not let platforms pass chargeback (dispute) fees to connected accounts, so we pay those.
 4. **Weekly payouts** for redeemed vouchers.
 5. Merchant agreement: drafted from research of comparable deal sites, for attorney review.
 
-Still open, needed before live payments:
-5. Merchant of record: proposed that the platform is, which this payment design assumes; confirm with Stripe and a lawyer, including how long funds may be held before redemption.
-6. Customer refund policy and the unused-voucher rule (promotional value vs paid value; state gift-certificate laws vary).
-7. Sales tax treatment of vouchers.
-8. Customer support contact and hours; terms of use; privacy policy.
+Still open, needed before live payments (see the merchant agreement draft's attorney notes):
+6. Merchant of record: proposed that the platform is, which this payment design assumes; confirm with Stripe and a lawyer, including how long funds may be held before redemption.
+7. Customer refund policy and the unused-voucher rule (promotional value vs paid value; state gift-certificate laws vary).
+8. Sales tax treatment of vouchers.
+9. Customer support contact and hours (the site shows a placeholder hello@nationalparkdiscounts.com); terms of use; privacy policy.
 
 ## 12. What Eric needs to set up (I can't create these)
 
