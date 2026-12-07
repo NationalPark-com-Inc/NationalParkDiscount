@@ -336,3 +336,6 @@ input[type='checkbox'], input[type='radio'] { width: 1.15rem; min-height: 0; hei
 .row3 { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 1rem; }
 @media (max-width: 600px) { .row2, .row3 { grid-template-columns: 1fr; } }
 textarea { min-height: 6rem; resize: vertical; }
+.admin-table { width: 100%; border-collapse: collapse; font: 400 0.95rem/1.4 var(--sans); }
+.admin-table th { text-align: left; font-weight: 600; color: var(--graphite); border-bottom: 1px solid var(--hairline); padding: 0.5rem 0.75rem 0.5rem 0; }
+.admin-table td { border-bottom: 1px solid var(--hairline); padding: 0.6rem 0.75rem 0.6rem 0; vertical-align: top; }
