@@ -22,7 +22,8 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     title: `${deal.title}${deal.isSample ? " (sample)" : ""}`,
     description: `${deal.summary} From ${formatCents(deal.fromPriceCents)} at ${deal.merchant.name}${town ? `, ${town.name}, ${town.state}` : ""}.`,
     alternates: { canonical: `/deals/${deal.slug}/` },
-    robots: deal.availability === "available" || deal.availability === "sold_out" ? undefined : { index: false, follow: true },
+    // Sample deals and deals that can't be bought stay out of search.
+    robots: !deal.isSample && (deal.availability === "available" || deal.availability === "sold_out") ? undefined : { index: false, follow: true },
     openGraph: { images: [`/photos/${deal.photo.key}-1200.webp`] },
   };
 }

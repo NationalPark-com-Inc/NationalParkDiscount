@@ -15,7 +15,7 @@ describe("deal page", () => {
     for (const s of ["1-hour ride", "2-hour ride", "Half-day adventure", "$65", "$85", "Save 23%", "Save 25%", "Save 30%"]) {
       expect(html).toContain(s);
     }
-    expect(noindex(html)).toBe(false);
+    expect(noindex(html)).toBe(true); // sample deals stay out of search
   });
   it("puts the scheduling notice before the buy button", async () => {
     const { html } = await site.get("/deals/guided-horseback-riding-cody/");
