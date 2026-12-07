@@ -80,3 +80,8 @@ export async function asRole<T>(
 }
 class Rollback extends Error {}
 
+/** Create a sign-in user the way Supabase Auth would (auth.users row), returning its id. */
+export async function createUser(sql: postgres.Sql, email: string): Promise<string> {
+  const [u] = await sql`insert into auth.users (email) values (${email}) returning id`;
+  return u.id as string;
+}
