@@ -21,7 +21,7 @@ async function uniqueDealSlug(tx: Tx, title: string, exceptId?: string): Promise
 }
 
 /** Fields of the deal row itself. Dates are park-time calendar days: sales run from the start of the first day to the end of the last. */
-function dealColumns(tx: Tx, i: DealInput) {
+export function dealColumns(tx: Tx, i: DealInput) {
   return tx`
     title = ${i.title}, summary = ${i.summary}, category_id = (select id from category where slug = ${i.category}),
     description = ${i.description}, included = ${i.included}, not_included = ${i.notIncluded},
@@ -35,7 +35,7 @@ function dealColumns(tx: Tx, i: DealInput) {
 }
 
 /** Towns, the parks those towns serve, the business's locations and the photo. */
-async function writeLinks(tx: Tx, dealId: string, merchantId: string, i: DealInput, actor: Actor) {
+export async function writeLinks(tx: Tx, dealId: string, merchantId: string, i: DealInput, actor: Actor) {
   await tx`delete from deal_town where deal_id = ${dealId}`;
   await tx`delete from deal_park where deal_id = ${dealId}`;
   await tx`delete from deal_location where deal_id = ${dealId}`;
