@@ -5,7 +5,14 @@ import Price from "./Price";
 export default function DealCard({ deal, eager = false }: { deal: DealSummary; eager?: boolean }) {
   const p = photoFor(deal.photo.key);
   return (
-    <li className="deal-card" data-category={deal.categorySlug}>
+    <li
+      className="deal-card"
+      data-category={deal.categorySlug}
+      data-parks={deal.parkSlugs.join(" ")}
+      data-towns={deal.townSlugs.join(" ")}
+      data-price={deal.fromPriceCents}
+      data-text={`${deal.title} ${deal.summary} ${deal.merchantName}`.toLowerCase()}
+    >
       <div className="card-photo">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
